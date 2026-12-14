@@ -181,10 +181,9 @@ Additional dashboard features:
 
 The Power BI dashboard provides an interactive view of student academic performance, enabling users to explore student records and compare course-wise results.
 
-**Dashboard Screenshot:**
+## Dashboard Preview
 
-![Student Performance Dashboard](screenshots/student-performance-dashboard.png)
-
+![Student Performance Analytics Dashboard](screenshots/student-performance-dashboard.png)
 Power BI report file:
 
 `07-Power-BI-Analytics/Student-Performance-Dashboard.pbix`
