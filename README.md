@@ -437,10 +437,6 @@ Detailed supporting documentation:
 - [Data Dictionary](documentation/Data-Dictionary.md)
 - [Methodology](documentation/Methodology.md)
 
-## Dashboard Preview
-
-![Student Performance Analytics Dashboard](screenshots/student-performance-dashboard.png)
-
 ## Skills Demonstrated
 
 - MongoDB Database Management
