@@ -1,143 +1,206 @@
-# Student Performance Analytics | MongoDB, Python & Power BI
+# Student Performance Analytics Dashboard
 
-An end-to-end student performance analytics project developed as part of the **She Builds learning journey**. This project demonstrates how student records can be stored and queried using MongoDB, processed with Python and Pandas, and transformed into meaningful visual insights using Microsoft Power BI.
+An interactive data analytics project that transforms student performance records stored in MongoDB into meaningful insights using Python, Pandas and Microsoft Power BI.
+
+The project demonstrates an end-to-end analytics workflow, covering database connectivity, data extraction, data handling, and interactive dashboard development.
+
+[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![MongoDB](https://img.shields.io/badge/Database-MongoDB-green?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Power BI](https://img.shields.io/badge/Visualization-Power%20BI-yellow?logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+[![Pandas](https://img.shields.io/badge/Data%20Processing-Pandas-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+
+---
 
 ## Project Overview
 
-The project follows a data analytics workflow that connects database management, data processing, and business intelligence.
+The Student Performance Analytics Dashboard is designed to organize and analyze academic performance data through a structured data processing and visualization workflow.
 
-It focuses on exploring student marks, programming-language preferences, and city-wise student distribution through data queries, transformations, and interactive dashboard visualizations.
+MongoDB stores the student records, Python connects to the database using PyMongo, Pandas handles the extracted data, and Power BI presents the results through interactive visualizations.
+
+The dashboard helps explore student marks, compare course performance, understand grade distribution, and examine individual student records.
 
 ## Project Objectives
 
-- Store and manage student records using MongoDB.
-- Perform database queries and aggregation operations.
-- Connect MongoDB with Python using PyMongo.
-- Process and analyze records using Pandas.
-- Export processed data into CSV format.
-- Build an interactive Power BI dashboard.
-- Present student performance information through visualizations.
+- Connect Python applications to MongoDB.
+- Retrieve student records using PyMongo.
+- Process and organize data using Pandas.
+- Export structured data for Power BI.
+- Develop interactive dashboards and performance indicators.
+- Analyze academic performance across courses and students.
+- Present insights through clear visualizations and filters.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| MongoDB | Database management |
-| MongoDB Query Language | Data retrieval and aggregation |
-| Python | Data extraction and processing |
-| PyMongo | Python–MongoDB connectivity |
-| Pandas | Data cleaning and transformation |
-| Microsoft Power BI | Dashboard development |
+| Python 3.11 | Database connectivity and data processing |
+| MongoDB | Student record storage |
+| PyMongo | MongoDB connection and data retrieval |
+| Pandas | Data manipulation and preparation |
 | CSV | Data exchange between Python and Power BI |
+| Microsoft Power BI | Interactive dashboard development |
+| DAX | Measures and calculated columns |
 | Git & GitHub | Version control and project documentation |
 
-## Project Architecture
+## End-to-End Workflow
 
 ```text
-MongoDB Database
-       |
-       v
-Student Records
-       |
-       v
-MongoDB Queries & Aggregations
-       |
-       v
-Python + PyMongo
-       |
-       v
-Pandas Data Processing
-       |
-       v
-CSV Export
-       |
-       v
-Microsoft Power BI
-       |
-       v
-Student Performance Dashboard
+        MongoDB Database
+               |
+               v
+        Python Application
+               |
+               v
+        PyMongo Connection
+               |
+               v
+        Retrieve Student Data
+               |
+               v
+          Pandas
+      Data Processing
+               |
+               v
+          CSV Export
+               |
+               v
+        Microsoft Power BI
+               |
+               v
+     Interactive Dashboard
+               |
+               v
+       Student Performance
+            Insights
 ```
 
-## Dataset Description
+## Dashboard Features
 
-The project uses a small illustrative student dataset containing six records.
+### 1. Key Performance Indicators
 
-| Field | Description |
+The dashboard includes KPI cards to summarize student performance:
+
+- Total Students
+- Average Marks
+- Highest Marks
+- Lowest Marks
+- Pass Students
+- Failed Students
+- Top Performer
+- Top Performer Marks
+
+### 2. Data Visualizations
+
+**Grade Distribution**
+
+A donut chart that displays the distribution of students across calculated grade categories.
+
+**Average Marks by Course**
+
+A clustered column chart that compares average student marks across courses.
+
+### 3. Interactive Slicers
+
+The dashboard includes interactive filters:
+
+- Course Filter – Filter students by course.
+- City Filter – Explore student records by city.
+- Marks Range Filter – Filter records within a selected marks range.
+
+These slicers help users explore different subsets of the student dataset.
+
+### 4. Student Details and Drill-through
+
+A separate Student Details report page provides individual student information.
+
+The detail page includes:
+
+- Student Name
+- Student ID
+- Course
+- City
+- Marks
+- Grade
+
+Drill-through navigation allows users to move from the main report to an individual student's details. A Back button provides navigation to the previous report page.
+
+## Data Model and Sample Dataset
+
+The project currently uses six illustrative student records.
+
+| Student | Course | City | Marks |
+|---|---|---|---:|
+| Ravi | Java | Chennai | 85 |
+| Priya | Python | Bangalore | 90 |
+| Rahul | Java | Hyderabad | 75 |
+| Sneha | Python | Chennai | 95 |
+| Ananya | Data Science | Nellore | 88 |
+| Arun | Java | Chennai | 80 |
+
+**Note:** These records are sample learning data used to demonstrate database connectivity, data processing and dashboard development. They should not be interpreted as a large-scale institutional dataset.
+
+## Data Transformation and Calculations
+
+The Power BI report uses DAX measures and a calculated column for analytical reporting.
+
+Examples include:
+
+- Average Marks
+- Highest Marks
+- Lowest Marks
+- Pass Students
+- Failed Students
+- Pass Percentage
+- Top Performer
+- Top Performer Marks
+- Grade Distribution
+
+The current pass threshold is 35 marks.
+
+The calculated grade categories use the following illustrative thresholds:
+
+| Marks | Grade |
 |---|---|
-| Name | Student name |
-| Course | Programming language or subject |
-| City | Student's city |
-| Marks | Student's marks |
+| 90 and above | A |
+| 80–89 | B |
+| 70–79 | C |
+| 60–69 | D |
+| Below 60 | E |
 
-The sample records include students associated with Java, Python, and Data Science.
-
-**Note:** This is a small demonstration dataset, not a representative institutional student dataset.
-
-## Key Implementation Areas
-
-### 1. MongoDB Database Management
-- Created and managed a student database and collection.
-- Inserted student records.
-- Practiced database queries and filtering.
-- Explored comparison and aggregation operators.
-- Retrieved grouped and summarized information.
-
-### 2. Python and MongoDB Integration
-- Connected Python to MongoDB using PyMongo.
-- Verified the database connection.
-- Retrieved student records programmatically.
-- Used Pandas for data processing.
-
-### 3. Data Processing with Pandas
-- Converted database records into a DataFrame.
-- Inspected and processed student data.
-- Prepared structured data for visualization.
-- Exported the processed dataset into CSV format.
-
-### 4. Power BI Dashboard
-Developed a student performance dashboard to present student-related information through visual analytics.
-
-Dashboard visuals include the available student performance summaries and category-wise comparisons.
-
-## Dashboard Preview
-
-![Student Performance Analytics Dashboard](screenshots/student-performance-dashboard.png)
-
-**Dashboard file:** `07-Power-BI-Analytics/Student-Performance-Dashboard.pbix`
-
-The exported PDF report is also available in the Power BI analytics folder.
+These grading thresholds are project-defined examples, not official institutional grading rules.
 
 ## Repository Structure
 
 ```text
-SheBuilds-MongoDB-Data-Analytics/
+SheBuilds-Student-Performance-Analytic/
 │
 ├── 07-Power-BI-Analytics/
-│   ├── Student-Performance-Dashboard.pbix
-│   └── Student-Performance-Report.pdf
-│
-├── screenshots/
-│   └── student-performance-dashboard.png
+│   ├── Student-Performance-Dashboard-GitBackup.pbix
+│   └── Student-Performance-Dashboard-GitBackup.pdf
 │
 ├── documentation/
 │   ├── Project-Overview.md
 │   ├── Data-Dictionary.md
 │   └── Methodology.md
 │
+├── screenshots/
+│   └── student-performance-dashboard.png
+│
 ├── requirements.txt
 └── README.md
 ```
 
-*The PDF filename in the repository may differ; adjust the tree to match its exact name.*
+*The structure above highlights the main project deliverables and documentation.*
 
-## Installation & Setup
+## Installation and Setup
 
 ### Prerequisites
-- Python 3.11 or later
-- MongoDB Community Server
-- MongoDB Compass or MongoDB Shell
-- Visual Studio Code
+
+- Python 3.11
+- MongoDB
 - Microsoft Power BI Desktop
+- Visual Studio Code (recommended)
+- Git
 
 ### 1. Clone the Repository
 
@@ -145,85 +208,89 @@ SheBuilds-MongoDB-Data-Analytics/
 git clone https://github.com/abhinayakuchi-source/SheBuilds-Student-Performance-Analytic.git
 ```
 
+### 2. Navigate to the Project
+
 ```bash
-cd SheBuilds-MongoDB-Data-Analytics
+cd SheBuilds-Student-Performance-Analytic
 ```
 
-### 2. Install Python Dependencies
+### 3. Install Python Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 3. Start MongoDB
+### 4. Configure MongoDB
 
-Ensure your MongoDB server is running locally before executing the Python database connection scripts.
+Ensure MongoDB is running and the student collection is available.
 
-### 4. Run the Python Scripts
+Update the MongoDB connection configuration in the Python connection script if necessary.
 
-Navigate to the relevant Python scripts and execute them using Python.
+### 5. Run the Data Processing Workflow
 
-```bash
-python 01-mongodb-connection.py
-```
+Run the Python scripts included in the project to connect to MongoDB, retrieve student records and prepare the data for analysis.
 
-*Use the actual script path if your file is stored in a subfolder.*
-
-### 5. Open the Power BI Dashboard
+### 6. Open the Power BI Dashboard
 
 Open:
 
-`07-Power-BI-Analytics/Student-Performance-Dashboard.pbix`
+`07-Power-BI-Analytics/Student-Performance-Dashboard-GitBackup.pbix`
 
-Use Power BI Desktop to explore the report.
+Explore the report pages, KPI cards, charts and interactive slicers.
 
-## Documentation
+## Dashboard Preview
 
-Additional project documentation:
+![Student Performance Analytics Dashboard](screenshots/student-performance-dashboard.png)
 
-- **Project Overview:** `documentation/Project-Overview.md`
-- **Data Dictionary:** `documentation/Data-Dictionary.md`
-- **Methodology:** `documentation/Methodology.md`
+## Project Documentation
+
+Detailed project documentation is available in the `documentation` folder:
+
+- [Project Overview](documentation/Project-Overview.md)
+- [Data Dictionary](documentation/Data-Dictionary.md)
+- [Methodology](documentation/Methodology.md)
 
 ## Learning Outcomes
 
 Through this project, I gained practical experience in:
 
-- MongoDB database operations and aggregation.
-- Connecting databases with Python.
-- Data extraction and transformation using PyMongo and Pandas.
-- Preparing datasets for business intelligence.
-- Developing dashboards in Power BI.
-- Organizing and documenting an end-to-end analytics project.
-- Managing project versions using Git and GitHub.
+- Connecting Python applications with MongoDB.
+- Retrieving database records using PyMongo.
+- Processing structured data using Pandas.
+- Understanding data exchange through CSV files.
+- Developing Power BI dashboards.
+- Creating DAX measures and calculated columns.
+- Designing interactive slicers and drill-through navigation.
+- Organizing analytics projects with Git and GitHub.
 
-## Limitations & Future Enhancements
+## Current Scope and Limitations
 
-### Current Limitations
-- The dataset contains only six illustrative records.
-- The dashboard represents prepared data rather than a continuously refreshed live database connection.
-- Findings should not be generalized to a larger student population.
+- The current demonstration uses six illustrative student records.
+- The dashboard analyzes the available records and does not implement predictive machine learning.
+- The Power BI report uses an exported dataset; automatic live database synchronization is not currently implemented.
+- Grade boundaries and pass criteria are illustrative project assumptions.
 
-### Future Enhancements
-- Integrate a larger real-world student dataset.
-- Automate database-to-dashboard data refresh.
-- Add more detailed academic performance indicators.
-- Explore predictive analytics when sufficient data becomes available.
-- Expand dashboard interactivity and filtering.
+## Future Enhancements
+
+- Expand the dataset with more student records.
+- Automate the MongoDB-to-Power BI data refresh workflow.
+- Add additional course-wise and city-wise performance analysis.
+- Introduce more advanced DAX calculations.
+- Improve report navigation and dynamic titles.
+- Explore predictive analytics when sufficient validated data becomes available.
 
 ## Author
 
 **Abhinaya Kuchi**
 
-B.Tech – Artificial Intelligence and Data Science
+B.Tech – Artificial Intelligence and Data Science  
+Prathyusha Engineering College
 
-Aspiring Data Analyst | Python | SQL | Power BI | Data Science
-
-- GitHub: https://github.com/abhinayakuchi-source
-- LinkedIn: https://www.linkedin.com/
+- GitHub: [abhinayakuchi-source](https://github.com/abhinayakuchi-source)
+- LinkedIn: [Abhinaya Kuchi](https://www.linkedin.com/in/abhinaya-kuchi-b5823b337/)
 
 ---
 
-If you find this project useful, consider giving the repository a ⭐ on GitHub!
+If you find this project useful, consider giving the repository a ⭐.
 
-*Developed as part of the She Builds learning journey.*
+**Thank you for visiting!**
